@@ -111,9 +111,9 @@ export class AttachmentDetailDialogComponent implements OnInit {
 
         if (attachmentSpec
             && attachmentSpec.contentTypes
-            && attachmentSpec.contentTypes.filter((type: string) => type === type).length <= 0) {
+            && !attachmentSpec.contentTypes.includes(type)) {
             console.warn(`Not allowed content type ${type}`);
-            this.wrongFileType = type;
+            this.wrongFileType = file.name.match(/\.[^.]+$/)?.[0] || type;
             return;
         }
 
