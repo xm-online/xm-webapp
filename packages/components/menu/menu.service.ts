@@ -290,7 +290,8 @@ export class MenuService {
     }
 
     public isActiveUrl(menuItem: MenuItem | MenuCategory): boolean {
-        const isActiveRoute: boolean = this.router.isActive(menuItem.url?.join('/'), {
+        const url: string | undefined = menuItem.url?.join('/');
+        const isActiveRoute: boolean = typeof url === 'string' && this.router.isActive(url, {
             fragment: 'ignored',
             matrixParams: 'ignored',
             queryParams: 'ignored',
