@@ -54,7 +54,10 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
     }
 
     public ngOnInit(): void {
-        this.xmEntitySpecWrapperService.spec().then((spec) => this.spec = spec);
+        this.xmEntitySpecWrapperService.spec().then((spec) => {
+            this.spec = spec;
+            this.cdf.markForCheck();
+        });
         this.observeSessionEvents();
         this.route.params
             .pipe(takeUntilOnDestroy(this))
@@ -105,7 +108,7 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                     return of(page);
                 }),
                 takeUntilOnDestroy(this),
-            ).subscribe();
+            ).subscribe(() => this.cdf.markForCheck());
     }
 
     public ngOnDestroy(): void {
