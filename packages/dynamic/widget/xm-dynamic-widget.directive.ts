@@ -120,5 +120,6 @@ export class XmDynamicWidgetDirective implements OnChanges {
         if (this.style) {
             this.renderer.setAttribute(el, 'style', this.style);
         }
+        this.compRef.changeDetectorRef.markForCheck();
     }
 }
