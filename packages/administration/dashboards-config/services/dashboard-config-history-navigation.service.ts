@@ -75,8 +75,8 @@ export class DashboardConfigHistoryNavigationService {
         }
 
         const path = template
-            .replaceAll('{typeKey}', target.typeKey)
-            .replaceAll('{id}', String(target.id));
+            .replace(/\{typeKey\}/g, target.typeKey)
+            .replace(/\{id\}/g, String(target.id));
 
         if (path.includes('{')) {
             throw new Error(DASHBOARDS_TRANSLATES.historyGitMissingPath);
