@@ -14,6 +14,7 @@ import { DialogModule } from '@angular/cdk/dialog';
 import { XmBetaFeatureDirective } from '@xm-ngx/core/config';
 import { takeUntil } from 'rxjs/operators';
 import { DashboardsConfigHistoryService } from '../services/dashboards-config-history.service';
+import { DashboardConfigHistoryNavigationService, DashboardHistoryTarget } from '../services/dashboard-config-history-navigation.service';
 
 @Component({
     selector: 'xm-configuration-history',
@@ -27,11 +28,18 @@ export class ConfigurationHistoryComponent {
 
     private dialogService: MatDialog = inject(MatDialog);
     private dashboardsConfigHistoryService: DashboardsConfigHistoryService = inject<DashboardsConfigHistoryService>(DashboardsConfigHistoryService);
+    private dashboardConfigHistoryNavigationService = inject(DashboardConfigHistoryNavigationService);
 
     @Input() public historyEvents: Observable<HistoryEvent[]>;
     @Input() public config: HistoryModalConfig;
+    @Input() public historyTarget?: DashboardHistoryTarget;
 
     public onClick(): void {
+        if (!this.dashboardConfigHistoryNavigationService.isDatabaseSource()) {
+            this.dashboardConfigHistoryNavigationService.openGitHistory(this.historyTarget);
+            return;
+        }
+
         const modal: MatDialogRef<ConfigHistoryModalComponent, HistoryModalData> = this.dialogService.open<ConfigHistoryModalComponent, HistoryModalData>(
             ConfigHistoryModalComponent,
             {

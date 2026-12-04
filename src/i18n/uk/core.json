@@ -229,6 +229,15 @@
     "updated": "Оновлено {{value}}",
     "widgets": "Віджети",
     "historyChangesBtnTitle": "Історія змін",
+    "history": {
+      "git": {
+        "missing-metadata": "Конфігурація історії в Git неповна.",
+        "invalid-repository-url": "URL Git-репозиторію некоректний.",
+        "missing-path": "Шлях до конфігурації дашборда в Git не налаштований.",
+        "invalid-source": "Джерело історії дашборда некоректне.",
+        "popup-blocked": "Не вдалося відкрити історію в Git. Дозвольте спливаючі вікна та повторіть спробу."
+      }
+    },
     "change-history": "Історія змін",
     "type": "Тип",
     "changed-type": "Зміни в",

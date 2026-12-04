@@ -43,6 +43,11 @@ export const DASHBOARDS_TRANSLATES = {
     editor: `${dashboards}editor`,
     samples: `${dashboards}samples`,
     historyChangesBtnTitle: `${dashboards}historyChangesBtnTitle`,
+    historyGitMissingMetadata: `${dashboards}history.git.missing-metadata`,
+    historyGitInvalidRepositoryUrl: `${dashboards}history.git.invalid-repository-url`,
+    historyGitMissingPath: `${dashboards}history.git.missing-path`,
+    historyGitInvalidSource: `${dashboards}history.git.invalid-source`,
+    historyGitPopupBlocked: `${dashboards}history.git.popup-blocked`,
 };
 
 export const EDIT_DASHBOARD_EVENT = 'EDIT_DASHBOARD_EVENT';

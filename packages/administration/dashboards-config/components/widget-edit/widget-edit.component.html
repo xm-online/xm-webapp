@@ -33,6 +33,7 @@
         <mat-icon>save</mat-icon>
       </button>
       <xm-configuration-history [historyEvents]="historyEvents"
+                                [historyTarget]="historyTarget"
                                 [config]="{itemType: 'widget', itemName: value?.name, changesType: 'config'}"></xm-configuration-history>
 
       <button type="button" (click)="onDelete()"

@@ -4,7 +4,7 @@ import { XmEventManager } from '@xm-ngx/core';
 import { DashboardWidget } from '@xm-ngx/core/dashboard';
 import { XmToasterService } from '@xm-ngx/toaster';
 import { Observable } from 'rxjs';
-import { filter, switchMap, tap } from 'rxjs/operators';
+import { filter, switchMap, take, tap } from 'rxjs/operators';
 import { DASHBOARDS_TRANSLATES } from '../../const';
 import { EditType } from '../dashboard-edit/dashboard-edit.component';
 import { DashboardEditorService } from '../../services/dashboard-editor.service';
@@ -24,6 +24,7 @@ import { WidgetConfigExamplesComponent } from '../widget-config-examples.compone
 import { SelectorTextControlComponent } from '../selector-text-control/selector-text-control.component';
 import { ConfigurationHistoryComponent } from '../../configuration-history/configuration-history.component';
 import { DashboardsConfigHistoryService } from '../../services/dashboards-config-history.service';
+import { DashboardConfigHistoryNavigationService, DashboardHistoryTarget } from '../../services/dashboard-config-history-navigation.service';
 import {
     CopyDirective,
     ClipboardOperations, PasteDirective
@@ -76,6 +77,7 @@ export class WidgetEditComponent implements OnChanges {
     public selectedIndex: number = 1;
 
     public historyEvents;
+    public historyTarget?: DashboardHistoryTarget;
 
     public ClipboardOperations = ClipboardOperations;
 
@@ -89,6 +91,7 @@ export class WidgetEditComponent implements OnChanges {
         protected readonly xmTranslateService: XmTranslateService,
         protected readonly toasterService: XmToasterService,
         protected readonly dashboardsConfigHistoryService: DashboardsConfigHistoryService,
+        protected readonly dashboardConfigHistoryNavigationService: DashboardConfigHistoryNavigationService,
     ) {
         this.loading$ = this.widgetService.loading$.pipe(tap((i) => this.disabled = i));
     }
@@ -106,10 +109,23 @@ export class WidgetEditComponent implements OnChanges {
     @Input()
     public set value(value: DashboardWidget) {
         this.formGroup = this._value = value as any;
+        this.historyTarget = undefined;
 
         if (value && value.id) {
             this.editType = EditType.Edit;
-            this.historyEvents = this.dashboardsConfigHistoryService.widgetConfigHistory(value.id);
+            if (this.dashboardConfigHistoryNavigationService.isDatabaseSource()) {
+                this.historyEvents = this.dashboardsConfigHistoryService.widgetConfigHistory(value.id);
+            } else {
+                this.dashboardService.getById(this.dashboardId).pipe(take(1)).subscribe(dashboard => {
+                    if (dashboard?.id && dashboard?.typeKey) {
+                        this.historyTarget = {
+                            itemType: 'widget',
+                            id: dashboard.id,
+                            typeKey: dashboard.typeKey,
+                        };
+                    }
+                });
+            }
         } else {
             this.editType = EditType.Create;
             this.selectedIndex = 0;
