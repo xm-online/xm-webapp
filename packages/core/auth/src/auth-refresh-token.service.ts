@@ -64,6 +64,11 @@ export class AuthRefreshTokenService implements OnDestroy {
     }
 
     public getExpirationTime(): number | null {
+        if (this.isTabSyncEnabled()) {
+            return this.localStorage.retrieve(EXPIRES_DATE_FIELD)
+                || this.sessionStorage.retrieve(EXPIRES_DATE_FIELD)
+                || null;
+        }
         return this.sessionStorage.retrieve(EXPIRES_DATE_FIELD)
             || this.localStorage.retrieve(EXPIRES_DATE_FIELD)
             || null;

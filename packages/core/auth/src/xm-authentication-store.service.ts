@@ -43,7 +43,7 @@ export class XmAuthenticationStoreService {
     }
 
     public getAuthenticationToken(): string {
-        return this.sessionStorage.retrieve(AUTH_TOKEN) || this.localStorage.retrieve(AUTH_TOKEN);
+        return this.retrieveToken(AUTH_TOKEN);
     }
 
     public hasAuthenticationToken(): boolean {
@@ -55,7 +55,14 @@ export class XmAuthenticationStoreService {
     }
 
     public getRefreshToken(): string {
-        return this.sessionStorage.retrieve(REFRESH_TOKEN) || this.localStorage.retrieve(REFRESH_TOKEN);
+        return this.retrieveToken(REFRESH_TOKEN);
+    }
+
+    private retrieveToken(key: string): string {
+        if (this.isRememberMe()) {
+            return this.localStorage.retrieve(key) || this.sessionStorage.retrieve(key);
+        }
+        return this.sessionStorage.retrieve(key) || this.localStorage.retrieve(key);
     }
 
     private setBroadcastChannelConfiguration(): void {
