@@ -228,6 +228,15 @@
     "updated": "Updated {{value}}",
     "widgets": "Widgets",
     "historyChangesBtnTitle": "History changes",
+    "history": {
+      "git": {
+        "missing-metadata": "Git history configuration is incomplete.",
+        "invalid-repository-url": "Git repository URL is invalid.",
+        "missing-path": "Git dashboard path is not configured.",
+        "invalid-source": "Dashboard history source is invalid.",
+        "popup-blocked": "Unable to open Git history. Please allow pop-ups and try again."
+      }
+    },
     "change-history": "Change History",
     "type": "Type",
     "changed-type": "Changes",

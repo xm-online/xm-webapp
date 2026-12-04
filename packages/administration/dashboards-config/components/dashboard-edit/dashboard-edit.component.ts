@@ -7,7 +7,7 @@ import {
     OnDestroy,
     OnInit,
     Type,
-    ViewChild
+    ViewChild,
 } from '@angular/core';
 import {
     AbstractControl,
@@ -15,7 +15,7 @@ import {
     FormsModule,
     ReactiveFormsModule,
     ValidationErrors,
-    Validators
+    Validators,
 } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { XmAlertService } from '@xm-ngx/alert';
@@ -23,7 +23,7 @@ import {
     XmAceEditorControl,
     XmAceEditorControlModeEnum,
     XmAceEditorControlOptions,
-    XmAceEditorControlTypeEnum
+    XmAceEditorControlTypeEnum,
 } from '@xm-ngx/components/ace-editor';
 import { XM_CONTROL_ERRORS_TRANSLATES } from '@xm-ngx/components/control-error';
 import { XmTextControl, XmTextControlOptions } from '@xm-ngx/components/text';
@@ -31,7 +31,7 @@ import { XmEventManager } from '@xm-ngx/core';
 import { Dashboard, DashboardConfig, DashboardLayout, DashboardStore, DashboardWidget } from '@xm-ngx/core/dashboard';
 import { Principal } from '@xm-ngx/core/user';
 import {
-    takeUntilOnDestroy, takeUntilOnDestroyDestroy
+    takeUntilOnDestroy, takeUntilOnDestroyDestroy,
 } from '@xm-ngx/operators';
 import { XmToasterService } from '@xm-ngx/toaster';
 import { XmTranslateService, XmTranslationModule } from '@xm-ngx/translation';
@@ -54,11 +54,12 @@ import { LoaderModule } from '@xm-ngx/components/loader';
 import { RouterLink } from '@angular/router';
 import { ConfigurationHistoryComponent } from '../../configuration-history/configuration-history.component';
 import { DashboardsConfigHistoryService } from '../../services/dashboards-config-history.service';
+import { DashboardConfigHistoryNavigationService, DashboardHistoryTarget } from '../../services/dashboard-config-history-navigation.service';
 import { HistoryEvent } from '../../configuration-history/models/config-history.model';
 import {
     CopyDirective,
     ClipboardOperations,
-    PasteDirective
+    PasteDirective,
 } from '@xm-ngx/components/copy-paste-directive';
 import { cloneDeep, omit } from 'lodash';
 
@@ -93,7 +94,7 @@ const uniqValueInListValidator = (stream: Observable<any[]>) => (control: Abstra
         ConfigurationHistoryComponent,
         FormsModule,
         CopyDirective,
-        PasteDirective
+        PasteDirective,
     ],
     templateUrl: './dashboard-edit.component.html',
     styleUrls: ['./dashboard-edit.component.scss'],
@@ -147,6 +148,7 @@ export class DashboardEditComponent implements OnInit, OnDestroy, AfterViewInit 
     };
     public configHistoryEvents: Observable<HistoryEvent[]>;
     public layoutHistoryEvents: Observable<HistoryEvent[]>;
+    public historyTarget?: DashboardHistoryTarget;
 
     private dashboardList$: Observable<Dashboard[]> = this.dashboardService.dashboards$().pipe(
         takeUntilOnDestroy(this),
@@ -173,6 +175,7 @@ export class DashboardEditComponent implements OnInit, OnDestroy, AfterViewInit 
         protected readonly translateService: TranslateService,
         protected readonly toasterService: XmToasterService,
         protected readonly dashboardsConfigHistoryService: DashboardsConfigHistoryService,
+        protected readonly dashboardConfigHistoryNavigationService: DashboardConfigHistoryNavigationService,
     ) {
         this.loading$ = this.dashboardCollection.loading$.pipe(
             delay(0),
@@ -194,11 +197,16 @@ export class DashboardEditComponent implements OnInit, OnDestroy, AfterViewInit 
         this.typeKeyControl.patchValue(value.typeKey);
         this.configControl.patchValue(value.config);
         this.layoutControl.patchValue(value.layout);
+        this.historyTarget = value?.id && value?.typeKey
+            ? { itemType: 'dashboard', id: value.id, typeKey: value.typeKey }
+            : undefined;
 
         if (value && value.id) {
             this.editType = EditType.Edit;
-            this.configHistoryEvents = this.dashboardsConfigHistoryService.dashboardConfigHistory(value.id);
-            this.layoutHistoryEvents = this.dashboardsConfigHistoryService.dashboardLayoutHistory(value.id);
+            if (this.dashboardConfigHistoryNavigationService.isDatabaseSource()) {
+                this.configHistoryEvents = this.dashboardsConfigHistoryService.dashboardConfigHistory(value.id);
+                this.layoutHistoryEvents = this.dashboardsConfigHistoryService.dashboardLayoutHistory(value.id);
+            }
         } else {
             this.editType = EditType.Create;
         }
