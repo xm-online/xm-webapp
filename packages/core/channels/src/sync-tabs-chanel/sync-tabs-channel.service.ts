@@ -1,7 +1,7 @@
 import { inject, Injectable, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
 import { LocalStorageService, SessionStorageService } from 'ngx-webstorage';
-import { AUTH_SYNC_CHANNEL_ID, AUTH_SYNC_CHANNEL_NAME } from '@xm-ngx/core/auth';
+import { AUTH_SYNC_CHANNEL_ID, AUTH_SYNC_CHANNEL_NAME, XmAuthTargetUrlService } from '@xm-ngx/core/auth';
 import { XmSessionService } from '@xm-ngx/core';
 import { AUTH_LOGOUT, AuthSyncMessage } from './sync-tabs-channel.model';
 import { BroadcastChannelService } from '../broadcast-channel.service';
@@ -16,6 +16,7 @@ export class SyncTabsChannelService {
     private sessionService: XmSessionService = inject(XmSessionService);
     private channelService: BroadcastChannelService = inject(BroadcastChannelService);
     private router: Router = inject(Router);
+    private xmAuthTargetUrlService: XmAuthTargetUrlService = inject(XmAuthTargetUrlService);
 
 
     public initialize(): void {
@@ -52,6 +53,7 @@ export class SyncTabsChannelService {
     }
 
     private executeLogout(): void {
+        this.xmAuthTargetUrlService.storeCurrentUrl();
         this.sessionService.clear();
         this.router.navigate(['']);
     }
