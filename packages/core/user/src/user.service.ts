@@ -67,10 +67,14 @@ export class UserService<T extends XmUser = any> {
         return zip(...obs);
     }
 
-    public findByLogin(login: string): Observable<HttpResponse<T>> {
+    public findByLogin(login: string, skipErrorHandler = false): Observable<HttpResponse<T>> {
         let params = new HttpParams();
         params = params.set('login', login);
-        return this.http.get<T>(`${this.resourceUrl}/logins`, {params, observe: 'response'});
+        return this.http.get<T>(`${this.resourceUrl}/logins`, {
+            params,
+            observe: 'response',
+            ...(skipErrorHandler ? {headers: SKIP_ERROR_HANDLER_INTERCEPTOR_HEADERS} : {}),
+        });
     }
 
     public query(req?: any): Observable<HttpResponse<T[]>> {
