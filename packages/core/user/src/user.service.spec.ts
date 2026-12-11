@@ -68,4 +68,28 @@ describe('UserService', () => {
         });
     });
 
+    describe('findByLogin()', () => {
+        it('should not skip the global error handler by default', (done) => {
+            service.findByLogin('person@example.com').subscribe(() => done());
+            const req = httpTestingController.expectOne(
+                request => request.url === `${resourceUrl}/logins`
+                    && request.params.get('login') === 'person@example.com',
+            );
+            expect(req.request.headers.has('X-Skip-Interceptor')).toBeFalse();
+            req.flush({});
+            httpTestingController.verify();
+        });
+
+        it('should skip the global error handler when requested', (done) => {
+            service.findByLogin('person@example.com', true).subscribe(() => done());
+            const req = httpTestingController.expectOne(
+                request => request.url === `${resourceUrl}/logins`
+                    && request.params.get('login') === 'person@example.com',
+            );
+            expect(req.request.headers.has('X-Skip-Interceptor')).toBeTrue();
+            req.flush({});
+            httpTestingController.verify();
+        });
+    });
+
 });
