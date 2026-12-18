@@ -24,6 +24,15 @@
         {{ TRS.create | translate }}
       </button>
 
+      <button type="button" (click)="onPreview()"
+              *ngIf="editType === EditType.Edit"
+              [disabled]="disabled"
+              [matTooltip]="TRS.preview | translate"
+              [color]="previewing ? 'primary' : undefined"
+              mat-icon-button>
+        <mat-icon>{{ previewing ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+
       <button type="button" (click)="onSave()"
               *ngIf="editType === EditType.Edit"
               [disabled]="!form.valid || disabled || !valid"

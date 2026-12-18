@@ -68,7 +68,7 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                 this.pageService.load(this.route.snapshot.data?.dashboard?.id || null);
             });
 
-        this.pageService.active$()
+        this.pageService.active$(true)
             .pipe(
                 tap((page) => {
                     if (!page) {

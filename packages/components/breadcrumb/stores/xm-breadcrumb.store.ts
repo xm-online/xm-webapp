@@ -1,7 +1,8 @@
-import { Injectable, OnDestroy } from '@angular/core';
-import { BehaviorSubject, Observable, Subscription } from 'rxjs';
+import { inject, Injectable, Injector, OnDestroy } from '@angular/core';
+import { BehaviorSubject, combineLatest, defer, Observable, Subscription } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { filter, map, startWith } from 'rxjs/operators';
+import { PageService } from '@xm-ngx/core/dashboard';
 
 import { XmBreadcrumb } from '../interfaces/xm-breadcrumb.interface';
 import { XmBreadcrumbResolver } from '../reolvers/xm-breadcrumb.resolver';
@@ -10,7 +11,19 @@ import { XmBreadcrumbResolver } from '../reolvers/xm-breadcrumb.resolver';
 export class XmBreadcrumbStore implements OnDestroy {
 
     private readonly breadcrumbs = new BehaviorSubject<XmBreadcrumb[]>([]);
-    public readonly breadcrumbs$: Observable<XmBreadcrumb[]> = this.breadcrumbs.asObservable();
+    private readonly injector = inject(Injector);
+
+    public readonly breadcrumbs$: Observable<XmBreadcrumb[]> = defer(() => {
+        const pageService = this.injector.get(PageService);
+        return combineLatest([this.breadcrumbs, pageService.active$(true).pipe(startWith(null))]).pipe(
+            map(([breadcrumbs, page]) => {
+                const label = page && pageService.isPreviewing(page.id) && ((page.config as { name?: string })?.name || page.name);
+                return label && breadcrumbs.length
+                    ? [...breadcrumbs.slice(0, -1), {...breadcrumbs[breadcrumbs.length - 1], label}]
+                    : breadcrumbs;
+            }),
+        );
+    });
 
     private subscription: Subscription;
 

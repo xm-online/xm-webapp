@@ -208,6 +208,8 @@
     "layout": "Layout",
     "name": "Name",
     "owner": "Eigentümer",
+    "preview": "Vorschau nicht gespeicherter Änderungen",
+    "preview-error": "Öffnen Sie dieses Dashboard, um die Änderungen in der Vorschau anzuzeigen",
     "project": "Projekt",
     "save": "Retten",
     "saved": "Gespeichert {{Wert}}",
