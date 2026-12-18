@@ -208,6 +208,8 @@
     "layout": "Impaginazione",
     "name": "Nome",
     "owner": "Proprietario",
+    "preview": "Anteprima delle modifiche non salvate",
+    "preview-error": "Apri questa dashboard per visualizzare l’anteprima delle modifiche",
     "project": "Progetto",
     "save": "Salvare",
     "saved": "Salvato {{value}}",

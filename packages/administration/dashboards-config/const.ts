@@ -21,6 +21,8 @@ export const DASHBOARDS_TRANSLATES = {
     editWidget: `${dashboards}edit-widget`,
     selector: `${dashboards}selector`,
     save: `${dashboards}save`,
+    preview: `${dashboards}preview`,
+    previewError: `${dashboards}preview-error`,
     cancel: `${dashboards}cancel`,
     copy: `${dashboards}copy`,
     duplicate: `${dashboards}duplicate`,

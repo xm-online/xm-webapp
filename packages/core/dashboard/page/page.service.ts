@@ -1,7 +1,7 @@
 import { inject, Injectable, OnDestroy } from '@angular/core';
 // import { XmLogger, XmLoggerService } from '@xm-ngx/logger';
-import { Observable, ReplaySubject } from 'rxjs';
-import { take } from 'rxjs/operators';
+import { BehaviorSubject, combineLatest, Observable, ReplaySubject } from 'rxjs';
+import { map, take } from 'rxjs/operators';
 import { DashboardStore } from '../dashboard-store.service';
 import { DashboardWidget } from '../models/dashboard-widget.model';
 import { AppStore } from '@xm-ngx/ngrx-store';
@@ -24,6 +24,7 @@ export interface Page<C = unknown, L = unknown> {
 export class PageService<T extends Page = Page> implements OnDestroy {
     private appStore = inject<AppStoreSource>(AppStore);
     private _active$: ReplaySubject<T | null> = new ReplaySubject(1);
+    private _preview$ = new BehaviorSubject<T | null>(null);
 
     // private logger: XmLogger;
 
@@ -34,8 +35,18 @@ export class PageService<T extends Page = Page> implements OnDestroy {
         // this.logger = this.loggerService.create({ name: 'PageService' });
     }
 
-    public active$(): Observable<T | null> {
-        return this._active$.asObservable();
+    public active$(withPreview = false): Observable<T | null> {
+        return withPreview
+            ? combineLatest([this._active$, this._preview$]).pipe(map(([page, preview]) => page && preview?.id === page.id ? preview : page))
+            : this._active$.asObservable();
+    }
+
+    public preview(page: T | null): void {
+        this._preview$.next(page);
+    }
+
+    public isPreviewing(id: number): boolean {
+        return id != null && this._preview$.value?.id === id;
     }
 
     public load(idOrSlug: string | null): void {

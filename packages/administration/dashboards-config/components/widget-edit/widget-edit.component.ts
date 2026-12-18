@@ -1,7 +1,7 @@
-import { Component, HostListener, Input, OnChanges, SimpleChanges, Type } from '@angular/core';
+import { Component, HostListener, inject, Injector, Input, OnChanges, OnDestroy, SimpleChanges, Type } from '@angular/core';
 import { XmAlertService } from '@xm-ngx/alert';
 import { XmEventManager } from '@xm-ngx/core';
-import { DashboardWidget } from '@xm-ngx/core/dashboard';
+import { DashboardWidget, PageService } from '@xm-ngx/core/dashboard';
 import { XmToasterService } from '@xm-ngx/toaster';
 import { Observable } from 'rxjs';
 import { filter, switchMap, take, tap } from 'rxjs/operators';
@@ -57,7 +57,7 @@ export const EDIT_WIDGET_EVENT = 'EDIT_WIDGET_EVENT';
     styleUrls: ['./widget-edit.component.scss'],
     templateUrl: './widget-edit.component.html',
 })
-export class WidgetEditComponent implements OnChanges {
+export class WidgetEditComponent implements OnChanges, OnDestroy {
     public TRS: typeof DASHBOARDS_TRANSLATES = DASHBOARDS_TRANSLATES;
     public EditType: typeof EditType = EditType;
     public formGroup: DashboardWidget = {
@@ -80,6 +80,12 @@ export class WidgetEditComponent implements OnChanges {
     public historyTarget?: DashboardHistoryTarget;
 
     public ClipboardOperations = ClipboardOperations;
+
+    private injector = inject(Injector);
+
+    private get pageService(): PageService {
+        return this.injector.get(PageService);
+    }
 
     constructor(
         protected readonly widgetService: WidgetCollection,
@@ -164,6 +170,38 @@ export class WidgetEditComponent implements OnChanges {
         this.editorService.close();
     }
 
+    public get previewing(): boolean {
+        return this.pageService.isPreviewing(this.dashboardId);
+    }
+
+    public onPreview(): void {
+        if (this.previewing) {
+            this.pageService.preview(null);
+            return;
+        }
+        this.pageService.active$().pipe(take(1)).subscribe(page => {
+            if (page?.id !== this.dashboardId) {
+                this.toasterService.create({type: 'warning', text: DASHBOARDS_TRANSLATES.previewError}).subscribe();
+                return;
+            }
+            this.pageService.preview({...page, widgets: page.widgets?.map(w => w.id === this.value.id ? _.cloneDeep(this.formGroup) : w)});
+        });
+    }
+
+    @HostListener('window:beforeunload', ['$event'])
+    public onBeforeUnload(event: BeforeUnloadEvent): void {
+        if (this.previewing) {
+            event.preventDefault();
+            event.returnValue = true;
+        }
+    }
+
+    public ngOnDestroy(): void {
+        if (this.value?.id && this.previewing) {
+            this.pageService.preview(null);
+        }
+    }
+
     public onAdd(): void {
         const req: any = this.formGroup;
 
@@ -189,6 +227,7 @@ export class WidgetEditComponent implements OnChanges {
 
         this.widgetService.update(this.formGroup).pipe(
             tap((res) => {
+                this.pageService.preview(null);
                 this.toasterService.create({
                     type: 'success',
                     text: DASHBOARDS_TRANSLATES.updated,
