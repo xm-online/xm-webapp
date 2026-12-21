@@ -8,7 +8,7 @@ import { Spec, XmEntitySpecWrapperService } from '@xm-ngx/entity';
 import { XmLoggerService } from '@xm-ngx/logger';
 import { takeUntilOnDestroy, takeUntilOnDestroyDestroy } from '@xm-ngx/operators';
 import { BehaviorSubject, combineLatest, from, of, merge } from 'rxjs';
-import { map, mapTo, startWith, switchMap, tap } from 'rxjs/operators';
+import { catchError, map, mapTo, startWith, switchMap, tap } from 'rxjs/operators';
 import { DashboardBase } from './dashboard-base';
 import { PageTitleService } from './page-title.service';
 import { XmEventManager, XmSessionService } from '@xm-ngx/core';
@@ -68,7 +68,7 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                 this.pageService.load(this.route.snapshot.data?.dashboard?.id || null);
             });
 
-        this.pageService.active$()
+        this.pageService.active$(true)
             .pipe(
                 tap((page) => {
                     if (!page) {
@@ -80,21 +80,27 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                     this.showLoader = false;
                 }),
                 switchMap(page => {
-                    return from(new Promise(async (resolve, reject) => {
-                        if (this.dashboard?.config?.controllers?.length > 0) {
-                            this.injector = await this.dynamicControllerInjectorFactory.defineProviders(this.dashboard.config.controllers, [], this.componentInjector);
-                        } else {
-                            this.injector = this.componentInjector;
-                        }
-                        resolve(page);
-                    }));
+                    const controllers = this.dashboard?.config?.controllers;
+                    const injector$ = controllers?.length > 0
+                        ? from(this.dynamicControllerInjectorFactory.defineProviders(controllers, [], this.componentInjector)).pipe(
+                            catchError((error) => {
+                                this.logger.error(`Dashboard controllers setup failed id="${page?.id}": ${error}`);
+                                return of(this.componentInjector);
+                            }),
+                        )
+                        : of(this.componentInjector);
+                    return injector$.pipe(
+                        tap((injector) => this.injector = injector),
+                        mapTo(page),
+                    );
                 }),
                 switchMap((page) => {
                     if (!this.dashboard) {
+                        this.childrenDashboards = [];
                         return of(page);
                     }
 
-                    if (this.dashboard.config.slug
+                    if (this.dashboard.config?.slug
                         && (this.dashboard.widgets.length == 0 || this.dashboard?.layout?.grid?.length == 0)
                     ) {
                         return this.dashboardStore.getByParentSlug(this.dashboard.config.slug, true).pipe(
@@ -105,6 +111,7 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                         );
                     }
 
+                    this.childrenDashboards = [];
                     return of(page);
                 }),
                 takeUntilOnDestroy(this),

@@ -21,7 +21,7 @@ export class PageTitleService implements OnDestroy {
     }
 
     public init(): void {
-        this.pageService.active$().pipe(
+        this.pageService.active$(true).pipe(
             filter(Boolean),
             takeUntilOnDestroy(this),
         ).subscribe((p) => this.updateTitle(p));

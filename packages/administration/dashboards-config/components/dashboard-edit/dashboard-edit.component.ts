@@ -28,7 +28,7 @@ import {
 import { XM_CONTROL_ERRORS_TRANSLATES } from '@xm-ngx/components/control-error';
 import { XmTextControl, XmTextControlOptions } from '@xm-ngx/components/text';
 import { XmEventManager } from '@xm-ngx/core';
-import { Dashboard, DashboardConfig, DashboardLayout, DashboardStore, DashboardWidget } from '@xm-ngx/core/dashboard';
+import { Dashboard, DashboardConfig, DashboardLayout, DashboardStore, DashboardWidget, PageService } from '@xm-ngx/core/dashboard';
 import { Principal } from '@xm-ngx/core/user';
 import {
     takeUntilOnDestroy, takeUntilOnDestroyDestroy,
@@ -119,6 +119,7 @@ export class DashboardEditComponent implements OnInit, OnDestroy, AfterViewInit 
     // Used only for copy functional
     @ViewChild(DashboardsListExpandComponent) public widgetsCompRef: DashboardsListExpandComponent;
     private dashboardService: DashboardStore = inject(DashboardStore);
+    private pageService: PageService<Dashboard> = inject(PageService);
     private xmControlErrorsTranslates = inject(XM_CONTROL_ERRORS_TRANSLATES);
     public nameOptions: XmTextControlOptions = {
         title: this.TRS.name,
@@ -238,6 +239,32 @@ export class DashboardEditComponent implements OnInit, OnDestroy, AfterViewInit 
         this.editorService.close();
     }
 
+    public get previewing(): boolean {
+        return this.pageService.isPreviewing(this.value.id);
+    }
+
+    public onPreview(): void {
+        if (this.previewing) {
+            this.pageService.preview(null);
+            return;
+        }
+        this.pageService.active$().pipe(take(1)).subscribe(page => {
+            if (page?.id !== this.value.id) {
+                this.toasterService.create({type: 'warning', text: DASHBOARDS_TRANSLATES.previewError}).subscribe();
+                return;
+            }
+            this.pageService.preview({...page, ...this.dashboardValue()});
+        });
+    }
+
+    @HostListener('window:beforeunload', ['$event'])
+    public onBeforeUnload(event: BeforeUnloadEvent): void {
+        if (this.previewing) {
+            event.preventDefault();
+            event.returnValue = true;
+        }
+    }
+
     public onAdd(req: Dashboard = this.dashboardValue()): void {
         // TODO: improve BE
         req.isPublic = false;
@@ -269,6 +296,7 @@ export class DashboardEditComponent implements OnInit, OnDestroy, AfterViewInit 
             .update(this._value)
             .pipe(
                 tap(res => {
+                    this.pageService.preview(null);
                     this.eventManager.broadcast({name: this.EDIT_EVENT, id: this.value.id, edit: true});
                     this.toasterService
                         .create({
@@ -325,6 +353,7 @@ export class DashboardEditComponent implements OnInit, OnDestroy, AfterViewInit 
     }
 
     public ngOnDestroy(): void {
+        this.pageService.preview(null);
         takeUntilOnDestroyDestroy(this);
     }
 
