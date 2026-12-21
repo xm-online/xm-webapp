@@ -80,21 +80,22 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                     this.showLoader = false;
                 }),
                 switchMap(page => {
-                    return from(new Promise(async (resolve, reject) => {
-                        if (this.dashboard?.config?.controllers?.length > 0) {
-                            this.injector = await this.dynamicControllerInjectorFactory.defineProviders(this.dashboard.config.controllers, [], this.componentInjector);
-                        } else {
-                            this.injector = this.componentInjector;
-                        }
-                        resolve(page);
-                    }));
+                    const controllers = this.dashboard?.config?.controllers;
+                    const injector$ = controllers?.length > 0
+                        ? from(this.dynamicControllerInjectorFactory.defineProviders(controllers, [], this.componentInjector))
+                        : of(this.componentInjector);
+                    return injector$.pipe(
+                        tap((injector) => this.injector = injector),
+                        mapTo(page),
+                    );
                 }),
                 switchMap((page) => {
                     if (!this.dashboard) {
+                        this.childrenDashboards = [];
                         return of(page);
                     }
 
-                    if (this.dashboard.config.slug
+                    if (this.dashboard.config?.slug
                         && (this.dashboard.widgets.length == 0 || this.dashboard?.layout?.grid?.length == 0)
                     ) {
                         return this.dashboardStore.getByParentSlug(this.dashboard.config.slug, true).pipe(
@@ -105,6 +106,7 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                         );
                     }
 
+                    this.childrenDashboards = [];
                     return of(page);
                 }),
                 takeUntilOnDestroy(this),

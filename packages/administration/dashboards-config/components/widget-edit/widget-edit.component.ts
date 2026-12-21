@@ -184,6 +184,10 @@ export class WidgetEditComponent implements OnChanges, OnDestroy {
                 this.toasterService.create({type: 'warning', text: DASHBOARDS_TRANSLATES.previewError}).subscribe();
                 return;
             }
+            if (!page.widgets?.some(w => w.id === this.value?.id)) {
+                this.toasterService.create({type: 'warning', text: DASHBOARDS_TRANSLATES.previewWidgetNotLoaded}).subscribe();
+                return;
+            }
             this.pageService.preview({...page, widgets: page.widgets?.map(w => w.id === this.value.id ? _.cloneDeep(this.formGroup) : w)});
         });
     }

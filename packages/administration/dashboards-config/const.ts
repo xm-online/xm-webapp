@@ -23,6 +23,7 @@ export const DASHBOARDS_TRANSLATES = {
     save: `${dashboards}save`,
     preview: `${dashboards}preview`,
     previewError: `${dashboards}preview-error`,
+    previewWidgetNotLoaded: `${dashboards}preview-widget-not-loaded`,
     cancel: `${dashboards}cancel`,
     copy: `${dashboards}copy`,
     duplicate: `${dashboards}duplicate`,

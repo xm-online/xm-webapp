@@ -14,7 +14,12 @@ export class XmBreadcrumbStore implements OnDestroy {
     private readonly injector = inject(Injector);
 
     public readonly breadcrumbs$: Observable<XmBreadcrumb[]> = defer(() => {
-        const pageService = this.injector.get(PageService);
+        let pageService: PageService;
+        try {
+            pageService = this.injector.get(PageService);
+        } catch {
+            return this.breadcrumbs.asObservable();
+        }
         return combineLatest([this.breadcrumbs, pageService.active$(true).pipe(startWith(null))]).pipe(
             map(([breadcrumbs, page]) => {
                 const label = page && pageService.isPreviewing(page.id) && ((page.config as { name?: string })?.name || page.name);

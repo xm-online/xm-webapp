@@ -42,6 +42,9 @@ export class PageService<T extends Page = Page> implements OnDestroy {
     }
 
     public preview(page: T | null): void {
+        if (page === this._preview$.value) {
+            return;
+        }
         this._preview$.next(page);
     }
 
