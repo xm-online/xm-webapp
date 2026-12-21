@@ -8,7 +8,7 @@ import { Spec, XmEntitySpecWrapperService } from '@xm-ngx/entity';
 import { XmLoggerService } from '@xm-ngx/logger';
 import { takeUntilOnDestroy, takeUntilOnDestroyDestroy } from '@xm-ngx/operators';
 import { BehaviorSubject, combineLatest, from, of, merge } from 'rxjs';
-import { map, mapTo, startWith, switchMap, tap } from 'rxjs/operators';
+import { catchError, map, mapTo, startWith, switchMap, tap } from 'rxjs/operators';
 import { DashboardBase } from './dashboard-base';
 import { PageTitleService } from './page-title.service';
 import { XmEventManager, XmSessionService } from '@xm-ngx/core';
@@ -82,7 +82,12 @@ export class DashboardComponent extends DashboardBase implements OnInit, OnDestr
                 switchMap(page => {
                     const controllers = this.dashboard?.config?.controllers;
                     const injector$ = controllers?.length > 0
-                        ? from(this.dynamicControllerInjectorFactory.defineProviders(controllers, [], this.componentInjector))
+                        ? from(this.dynamicControllerInjectorFactory.defineProviders(controllers, [], this.componentInjector)).pipe(
+                            catchError((error) => {
+                                this.logger.error(`Dashboard controllers setup failed id="${page?.id}": ${error}`);
+                                return of(this.componentInjector);
+                            }),
+                        )
                         : of(this.componentInjector);
                     return injector$.pipe(
                         tap((injector) => this.injector = injector),
