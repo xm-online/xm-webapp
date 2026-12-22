@@ -1,0 +1,732 @@
+{
+  "theme": {
+    "class": "container-fluid"
+  },
+  "body": {
+    "layout": {
+      "selector": "@xm-ngx/components/list-layout",
+      "theme": {
+        "class": "p-3 row"
+      },
+      "config": {
+        "layouts": [
+          {
+            "selector": "@xm-ngx/components/data-layout",
+            "config": {
+              "field": "name",
+              "layout": {
+                "theme": {
+                  "class": "d-block fs-5 fw-bold mb-2"
+                },
+                "selector": "@xm-ngx/components/text-title",
+                "config": {
+                  "title": {
+                    "en": "Address",
+                    "uk": "Адреса"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_TYPE -",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey !== 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_TYPE' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_TYPE",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Hidden information",
+                        "uk": "Інформація прихована"
+                      },
+                      "title": {
+                        "en": "Address type",
+                        "uk": "Тип адреси"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_TYPE - (VIEW_PASSPORT_DATA)",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey === 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_TYPE' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_TYPE",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Information is not available",
+                        "uk": "Інформація не доступна"
+                      },
+                      "title": {
+                        "en": "Address type",
+                        "uk": "Тип адреси"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_TYPE +",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "value.productOrderItem && value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_TYPE' in i.attributes })",
+              "condition1": "('ADDRESS_TYPE' in value.attributes)",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "productOrderItem",
+                  "layout": {
+                    "selector": "@xm-ngx/components/key-filter",
+                    "config": {
+                      "key": "orderItem",
+                      "filters": {
+                        "orderItem": [
+                          {
+                            "predicate": {
+                              "action": "add",
+                              "type": "REGISTRATION"
+                            },
+                            "prop": "attributes.ADDRESS_TYPE"
+                          }
+                        ]
+                      },
+                      "dynamic": {
+                        "selector": "@xm-ngx/components/text-dynamic-view",
+                        "config": {
+                          "emptyValue": {
+                            "en": "No information",
+                            "uk": "Інформація відсутня"
+                          },
+                          "title": {
+                            "en": "Address type",
+                            "uk": "Тип адреси"
+                          },
+                          "selector": "@xm-ngx/components/text"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_REGION -",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey !== 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_REGION' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_REGION",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Hidden information",
+                        "uk": "Інформація прихована"
+                      },
+                      "title": {
+                        "en": "Region",
+                        "uk": "Область"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_REGION - (VIEW_PASSPORT_DATA)",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey === 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_REGION' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_REGION",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Information is not available",
+                        "uk": "Інформація не доступна"
+                      },
+                      "title": {
+                        "en": "Region",
+                        "uk": "Область"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_REGION +",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "value.productOrderItem && value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_REGION' in i.attributes })",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "productOrderItem",
+                  "layout": {
+                    "selector": "@xm-ngx/components/key-filter",
+                    "config": {
+                      "key": "orderItem",
+                      "filters": {
+                        "orderItem": [
+                          {
+                            "predicate": {
+                              "action": "add",
+                              "type": "REGISTRATION"
+                            },
+                            "prop": "attributes.ADDRESS_REGION"
+                          }
+                        ]
+                      },
+                      "dynamic": {
+                        "selector": "@xm-ngx/components/text-dynamic-view",
+                        "config": {
+                          "emptyValue": {
+                            "en": "No information",
+                            "uk": "Інформація відсутня"
+                          },
+                          "title": {
+                            "en": "Region",
+                            "uk": "Область"
+                          },
+                          "selector": "@xm-ngx/components/text"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_CITY -",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey !== 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_CITY' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_CITY",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Hidden information",
+                        "uk": "Інформація прихована"
+                      },
+                      "title": {
+                        "en": "Locality",
+                        "uk": "Населений пункт"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_CITY - (VIEW_PASSPORT_DATA)",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey === 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_CITY' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_CITY",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Information is not available",
+                        "uk": "Інформація не доступна"
+                      },
+                      "title": {
+                        "en": "Locality",
+                        "uk": "Населений пункт"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_CITY +",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "value.productOrderItem && value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_CITY' in i.attributes })",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "productOrderItem",
+                  "layout": {
+                    "selector": "@xm-ngx/components/key-filter",
+                    "config": {
+                      "key": "orderItem",
+                      "filters": {
+                        "orderItem": [
+                          {
+                            "predicate": {
+                              "action": "add",
+                              "type": "REGISTRATION"
+                            },
+                            "prop": "attributes.ADDRESS_CITY"
+                          }
+                        ]
+                      },
+                      "dynamic": {
+                        "selector": "@xm-ngx/components/text-dynamic-view",
+                        "config": {
+                          "emptyValue": {
+                            "en": "No information",
+                            "uk": "Інформація відсутня"
+                          },
+                          "title": {
+                            "en": "Locality",
+                            "uk": "Населений пункт"
+                          },
+                          "selector": "@xm-ngx/components/text"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_STREET -",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey !== 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_STREET' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_STREET",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Hidden information",
+                        "uk": "Інформація прихована"
+                      },
+                      "title": {
+                        "en": "Street",
+                        "uk": "Вулиця"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_STREET - (VIEW_PASSPORT_DATA)",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey === 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_STREET' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_STREET",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Information is not available",
+                        "uk": "Інформація не доступна"
+                      },
+                      "title": {
+                        "en": "Street",
+                        "uk": "Вулиця"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_STREET +",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "value.productOrderItem && value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_STREET' in i.attributes })",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "productOrderItem",
+                  "layout": {
+                    "selector": "@xm-ngx/components/key-filter",
+                    "config": {
+                      "key": "orderItem",
+                      "filters": {
+                        "orderItem": [
+                          {
+                            "predicate": {
+                              "action": "add",
+                              "type": "REGISTRATION"
+                            },
+                            "prop": "attributes.ADDRESS_STREET"
+                          }
+                        ]
+                      },
+                      "dynamic": {
+                        "selector": "@xm-ngx/components/text-dynamic-view",
+                        "config": {
+                          "emptyValue": {
+                            "en": "No information",
+                            "uk": "Інформація відсутня"
+                          },
+                          "title": {
+                            "en": "Street",
+                            "uk": "Вулиця"
+                          },
+                          "selector": "@xm-ngx/components/text"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_APARTMENT -",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey !== 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_APARTMENT' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_APARTMENT",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Hidden information",
+                        "uk": "Інформація прихована"
+                      },
+                      "title": {
+                        "en": "Apartment",
+                        "uk": "Квартира"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_APARTMENT - (VIEW_PASSPORT_DATA)",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey === 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_APARTMENT' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESS_APARTMENT",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Information is not available",
+                        "uk": "Інформація не доступна"
+                      },
+                      "title": {
+                        "en": "Apartment",
+                        "uk": "Квартира"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESS_APARTMENT +",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "value.productOrderItem && value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESS_APARTMENT' in i.attributes })",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "productOrderItem",
+                  "layout": {
+                    "selector": "@xm-ngx/components/key-filter",
+                    "config": {
+                      "key": "orderItem",
+                      "filters": {
+                        "orderItem": [
+                          {
+                            "predicate": {
+                              "action": "add",
+                              "type": "REGISTRATION"
+                            },
+                            "prop": "attributes.ADDRESS_APARTMENT"
+                          }
+                        ]
+                      },
+                      "dynamic": {
+                        "selector": "@xm-ngx/components/text-dynamic-view",
+                        "config": {
+                          "emptyValue": {
+                            "en": "No information",
+                            "uk": "Інформація відсутня"
+                          },
+                          "title": {
+                            "en": "Apartment",
+                            "uk": "Квартира"
+                          },
+                          "selector": "@xm-ngx/components/text"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESSES_MATCH -",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey !== 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESSES_MATCH' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESSES_MATCH",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Hidden information",
+                        "uk": "Інформація прихована"
+                      },
+                      "title": {
+                        "en": "The address matches the place of residence",
+                        "uk": "Адреса співпадає з фактичним місцем проживання"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESSES_MATCH - (VIEW_PASSPORT_DATA)",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "roleKey === 'VIEW_PASSPORT_DATA' && (!value.productOrderItem || !value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESSES_MATCH' in i.attributes }))",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "attributes.ADDRESSES_MATCH",
+                  "layout": {
+                    "selector": "@xm-ngx/components/text-dynamic-view",
+                    "config": {
+                      "emptyValue": {
+                        "en": "Information is not available",
+                        "uk": "Інформація не доступна"
+                      },
+                      "title": {
+                        "en": "The address matches the place of residence",
+                        "uk": "Адреса співпадає з фактичним місцем проживання"
+                      },
+                      "selector": "@xm-ngx/components/text"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "_context_": "ADDRESSES_MATCH +",
+            "selector": "@xm-ngx/components/data-layout",
+            "theme": {
+              "style": "display: contents"
+            },
+            "config": {
+              "condition": "value.productOrderItem && value.productOrderItem.some(function(i) { return i.action === 'add' && i.type === 'REGISTRATION' && i.attributes && 'ADDRESSES_MATCH' in i.attributes })",
+              "layout": {
+                "theme": {
+                  "class": "col-3 px-3"
+                },
+                "selector": "@xm-ngx/components/data-layout",
+                "config": {
+                  "field": "productOrderItem",
+                  "layout": {
+                    "selector": "@xm-ngx/components/key-filter",
+                    "config": {
+                      "key": "orderItem",
+                      "filters": {
+                        "orderItem": [
+                          {
+                            "predicate": {
+                              "action": "add",
+                              "type": "REGISTRATION"
+                            },
+                            "prop": "attributes.ADDRESSES_MATCH"
+                          }
+                        ]
+                      },
+                      "dynamic": {
+                        "selector": "@xm-ngx/components/text-dynamic-view",
+                        "config": {
+                          "emptyValue": {
+                            "en": "No information",
+                            "uk": "Інформація відсутня"
+                          },
+                          "title": {
+                            "en": "The address matches the place of residence",
+                            "uk": "Адреса співпадає з фактичним місцем проживання"
+                          },
+                          "selector": "@xm-ngx/components/bool"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
