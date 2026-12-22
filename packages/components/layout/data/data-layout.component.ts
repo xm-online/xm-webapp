@@ -11,6 +11,8 @@ import { isObservable, Observable, of } from 'rxjs';
 import { map, shareReplay, switchMap } from 'rxjs/operators';
 import { DataLayoutConfig } from './data-layout.model';
 
+const NO_USER_AUTHORITIES: readonly string[] = [];
+
 @Component({
     standalone: true,
     selector: 'xm-data-layout',
@@ -34,8 +36,9 @@ export class DataLayoutComponent implements OnInit, OnDestroy {
     private principal = inject(Principal);
     private _value: Observable<any>;
 
-    public get userAuthorities(): string[] {
-        return this.principal.getUserAuthorities() || [];
+    public get userAuthorities(): readonly string[] {
+        const authorities = this.principal.getUserAuthorities();
+        return authorities?.length ? authorities : NO_USER_AUTHORITIES;
     }
 
     public get roleKey(): string {
