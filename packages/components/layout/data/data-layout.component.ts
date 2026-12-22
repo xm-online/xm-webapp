@@ -2,6 +2,7 @@ import { AsyncPipe, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Injector, OnDestroy, OnInit, ProviderToken, Input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { ConditionModule } from '@xm-ngx/components/condition';
+import { Principal } from '@xm-ngx/core/user';
 import { DashboardStore } from '@xm-ngx/core/dashboard';
 import { XM_DYNAMIC_COMPONENT_CONFIG, XmDynamicInjectionTokenStoreService, XmDynamicModule } from '@xm-ngx/dynamic';
 import { takeUntilOnDestroy, takeUntilOnDestroyDestroy } from '@xm-ngx/operators';
@@ -30,7 +31,16 @@ export class DataLayoutComponent implements OnInit, OnDestroy {
     @Input() public config: DataLayoutConfig = inject<DataLayoutConfig>(XM_DYNAMIC_COMPONENT_CONFIG);
     private injector = inject(Injector);
     private injectionTokenService = inject(XmDynamicInjectionTokenStoreService);
+    private principal = inject(Principal);
     private _value: Observable<any>;
+
+    public get userAuthorities(): string[] {
+        return this.principal.getUserAuthorities() || [];
+    }
+
+    public get roleKey(): string {
+        return this.principal.getRoleKey();
+    }
 
     public set value (value: any){
         this._value = (isObservable(value) ? value : of(value)).pipe(shareReplay(1));
