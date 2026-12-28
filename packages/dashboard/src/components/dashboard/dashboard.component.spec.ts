@@ -52,6 +52,8 @@ describe('DashboardComponent async rendering', () => {
         expect(fixture.nativeElement.textContent).not.toContain('Ready');
 
         resolveSpec({} as Spec);
+        // The spec promise is consumed by a `.then()` callback, which runs in a later microtask.
+        await Promise.resolve();
         await fixture.whenStable();
 
         expect(fixture.nativeElement.textContent).toContain('Ready');
